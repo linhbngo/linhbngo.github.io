@@ -76,7 +76,20 @@ cd /path/to/ros2
 
 {% details info Windows %}
 
-to be added
+
+Assuming Webots is installed in `/Applications/Webots.app`:
+
+```bash
+$Webots = 'C:\Program Files\Webots\msys64\mingw64\bin\webots.exe'
+& "$Webots" --version
+```
+
+Run scenario A
+
+```
+cd /path/to/ros2
+& $Webots --stdout --stderr --mode=realtime  '.\worlds\stage-a-direct.wbt'
+```
 
 {% enddetails %}
 
@@ -248,6 +261,12 @@ docker compose up -d
 
 ```bash
 "$WEBOTS" --stdout --stderr --mode=realtime "./worlds/stage-bc-ros.wbt"
+```
+
+or
+
+```powershell
+ & $Webots --stdout --stderr --mode=realtime  '.\worlds\stage-bc-ros.wbt'
 ```
 
 - In a host terminal, run the gateway (leave terminal open):
