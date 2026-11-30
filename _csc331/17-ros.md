@@ -34,6 +34,57 @@ toc:
 
 {% enddetails %}
 
+{% details example A simulation %}
+
+Webots is a robotic simulation. It is one of the most popular open-source robotics simulation. 
+Download and install Webots from the [latest nightly release](https://github.com/cyberbotics/webots/releases#release-nightly_27_11_2026) (to avoid a TCP bug on MacOS).
+
+
+{% details info E-puck %}
+
+- [Small differential wheeled mobile robot](https://en.wikipedia.org/wiki/E-puck_mobile_robot)
+  - 8 infrared proximity and light
+  - 2 step motors (left wheel and right wheel)
+    - The robot turns by changing the relative rotation speeds of its left and right wheels. 
+
+{% include figure.liquid path="assets/img/courses/csc331/ros/epuck.jpg" max-width="50%" zoomable=true alt="epuck and its sensors" %}
+
+- The values returned from the sensors are between 0 and 4096, with the higher the value, the closer the obstacle. 
+More example codes can be found on [Cyberbotics' tutorial](https://cyberbotics.com/doc/guide/tutorial-4-more-about-controllers)
+- Detailed interpretation of the distance sensor can be found from [Cyberbotics' API Reference](https://cyberbotics.com/doc/reference/distancesensor)
+
+{% enddetails %}
+
+{% details info MacOS %}
+
+Assuming Webots is installed in `/Applications/Webots.app`:
+
+```bash
+WEBOTS="/Applications/Webots.app/Contents/MacOS/webots"
+"$WEBOTS" --version
+```
+
+Run scenario A
+
+```
+cd /path/to/ros2
+"$WEBOTS" --stdout --stderr --mode=realtime "./worlds/stage-a-direct.wbt"
+```
+
+{% enddetails %}
+
+
+{% details info Windows %}
+
+to be added
+
+{% enddetails %}
+
+
+
+{% enddetails %}
+
+
 {% details What the name refers to %}
 
 - ROS is middleware plus libraries, message definitions, and command-line
@@ -174,6 +225,74 @@ toc:
     - `ros2 topic list`
     - `ros2 topic echo /scan`
     - `rqt_graph`, which draws the same structure
+
+{% enddetails %}
+
+{% details example E-Puck with ROS controller %}
+
+Before running this example, you will need to build and run the ROS2 container. 
+
+First, change into your `the-one-ring` repository for this class, branch `csc331`
+
+```
+git pull
+cd ros2
+docker compose build --no-cache
+docker compose up -d
+```
+
+{% details info MacOS %}
+
+
+- Launch the webot simulation on this example. The e-puck should stand still because there is no controller. 
+
+```bash
+"$WEBOTS" --stdout --stderr --mode=realtime "./worlds/stage-bc-ros.wbt"
+```
+
+- In a host terminal, run the gateway (leave terminal open):
+
+```bash
+docker compose exec demo bash -lc 'source /opt/ros/lyrical/setup.bash && python3 /demo/ros_nodes/gateway.py'
+```
+
+- In a **second host terminal** (or a new tab), run the ROS behavior (leave terminal open):
+  - The robot should start driving and avoiding obstacles after this. 
+
+```bash
+docker compose exec demo bash -lc 'source /opt/ros/lyrical/setup.bash && python3 /demo/ros_nodes/avoid.py'
+```
+
+- In a **third** host terminal, inspect ROS:
+
+```bash
+docker compose exec demo bash -lc 'source /opt/ros/lyrical/setup.bash && ros2 node list'
+docker compose exec demo bash -lc 'source /opt/ros/lyrical/setup.bash && ros2 topic list -t'
+docker compose exec demo bash -lc 'source /opt/ros/lyrical/setup.bash && ros2 topic echo /proximity --once'
+docker compose exec demo bash -lc 'source /opt/ros/lyrical/setup.bash && ros2 topic info /proximity -v'
+```
+
+Messages are `std_msgs/msg/Float32MultiArray`, with raw `ps0..ps7` IR sensor values for `/proximity` and `[left_wheel_speed, right_wheel_speed]` in rad/s for `/wheel_speeds`. Larger IR numbers generally indicate nearer reflective objects.
+
+
+- Keep the Stage B gateway and original `avoid.py` controller running. In a **fourth** host terminal, run:
+
+```bash
+docker compose exec demo bash -lc 'source /opt/ros/lyrical/setup.bash && python3 /demo/ros_nodes/monitor.py'
+```
+
+The monitor prints a summary every 2 seconds. The robot remains under the original controller. Observe that the gateway and controller required **no edits or restart** to add an observer.
+
+- Next, press **Ctrl+C** in the `avoid.py` terminal to stop the original decision node. The gateway should send zero motor commands after approximately 0.5 seconds. Start an alternative behavior in that same terminal:
+
+```bash
+docker compose exec demo bash -lc 'source /opt/ros/lyrical/setup.bash && python3 /demo/ros_nodes/alternate.py'
+```
+
+The alternative controller moves more slowly and turns right whenever its two forward IR sensors detect an obstacle. The monitor remains running. Observe how `/wheel_speeds` can be republished by a different process without restarting the gateway.
+
+{% enddetails %}
+
 
 {% enddetails %}
 
