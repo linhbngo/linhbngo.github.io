@@ -1341,7 +1341,7 @@ ninja.data = [{
           title: 'Cloud Security',
           description: "",
           section: "Csc478",handler: () => {
-              window.location.href = "/csc478/15-cloud-security/";
+              window.location.href = "/csc478/13-cloud-security/";
             },},{id: "csc495-preparing-for-this-class",
           title: 'Preparing for this class',
           description: "",
