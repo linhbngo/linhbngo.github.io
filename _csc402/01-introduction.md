@@ -155,7 +155,17 @@ the subject of Teamwork and collaboration
 
 {% enddetails %}
 
-## Available project topics for Fall 2026
+## Available project topics for Spring 2027
+
+{% details note Weather and Wellness Support ChatBot %}
+
+- Client: Dr. Adam Rainear, Department of Communication and Media
+- Description: On the worst severe weather days, the National Weather Service Facebook messenger becomes overwhelmed with individual messages sent in by the general public. In this communication, the public are seeking information, asking very specific questions, looking for nuanced forecast info specific to their location, and on occasion just communicating some totally off topic requests. The meteorologists are so focused on the weather forecasting and warning process, they have no time to respond to these messages (and these messages may be clouding the channels otherwise uses by emergency managers and the like which serve a useful purpose for meteorologists). In essence, people are using messenger similar to how we use now chatbots for information-based topics like health/medical info. Separately, individuals are also communicating a social/emotional component of being in the line of really scary weather and seeking comfort. This has not been explored much at all related to weather. 
+  I would like to design a chatbot which can be utilized in experimental scenarios with the general public. The need is for individuals to be able to interact with the bot about weather forecasts, impending, severe weather, behavioral tips around weather, etc. Similarly, I would like the chatbot to have some socio/emotional component that can be helpful in reducing the anxieties of the individuals who are using the chatbot to get info, because in risk and crisis communication – keeping people at an appropriate level of anxiety allows them to act efficiently. Private weather companies (Accuweather, and other smaller ventures) are able to provide a type of tailored communication to clients, but it comes at a high cost for organizations to subscribe to these services and may still be limited under the highest impact days. It also leaves information gatekept behind high cost paywalls that not everyone can access.
+
+{% enddetails %}
+
+{% details success Fall 2026 Project Topics %}
 
 {% details note WCUPA HR Rammy AI Chatbot Enhancement %}
 
@@ -203,6 +213,8 @@ the subject of Teamwork and collaboration
 - Description: The project will involve continuing the work started by the Spring 2026 West Chester University Capstone Course:
     - This project asks the team to modernize a real operations workflow at Polaris Brand Promotions by replacing worksheet-based storage solutions, one for scheduling shifts/events and one for client billing & contractor payroll, with a secure, cloud-based web application backed by a database. You’ll design the data model so shared fields can flow reliably from scheduling into billing/payroll. You will also work on adding more advanced features such as searchable client and staff profiles, single-shift entry forms plus bulk CSV/Excel import, reporting dashboards/exports for operations and finance, automatic daily backup emails of the data as Excel/CSV, and an audit trail that records which logged-in corporate user created or edited each record.
     - Our agency’s main operational functions are performed using two Google Sheets: our BA Shift Scheduling - Master File and our Client Billing & Payroll File. These files do not directly interface and are prone to human error, so we’re looking for an AWS based online platform that is customizable for our needs and eliminates the functionality issues from our current Google Sheet-based system. See attached example files that we will review during our first meeting.
+
+{% enddetails %}
 
 {% enddetails %}
 
