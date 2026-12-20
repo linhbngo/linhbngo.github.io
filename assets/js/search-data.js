@@ -149,7 +149,29 @@ ninja.data = [{
               handler: () => {
                 window.location.href = "/csc-agentic-ai/";
               },
-            },{id: "post-raising-the-bar-within-the-same-four-years",
+            },{id: "post-a-vision-to-be-generated",
+        
+          title: "A Vision, To Be Generated",
+        
+        description: "Can you draw what I imagine? · Tags: creation, artificial-intelligence",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/a-view/";
+          
+        },
+      },{id: "post-to-do-better-or-to-create-more",
+        
+          title: "To Do Better or to Create More",
+        
+        description: "Changing what students are learning: from doers to creators · Tags: cs-education, artificial-intelligence",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/creation/";
+          
+        },
+      },{id: "post-raising-the-bar-within-the-same-four-years",
         
           title: "Raising the Bar Within the Same Four Years",
         
